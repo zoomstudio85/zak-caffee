@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAK COFFEE | القائمة الكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-color: #ffffff;
+            --accent-color: #D4AF37; /* اللون الذهبي */
+            --secondary-text: #b3b3b3;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Cairo', sans-serif;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); /* نقشة خفيفة للخلفية */
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* === الهيدر === */
+        header {
+            position: relative;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('header.jpg') center/cover no-repeat; /* صورتك header.jpg */
+            filter: brightness(0.3); /* تغميق الخلفية */
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative; z-index: 2; text-align: center;
+            width: 100%; padding: 20px;
+        }
+
+        .brand-logo {
+            width: 180px; /* حجم اللوجو */
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            border: 2px solid var(--accent-color);
+            padding: 5px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* === الحاويات والأقسام === */
+        .container {
+            max-width: 1200px;
+            margin: -40px auto 0;
+            padding: 0 15px;
+            position: relative; z-index: 3;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+            border: 1px solid #333;
+        }
+
+        .cat-header {
+            position: relative;
+            height: 180px;
+        }
+        
+        .cat-img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .cat-title {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .cat-title h2 {
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .menu-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* شبكة متجاوبة */
+            gap: 20px;
+        }
+
+        /* === العناوين الفرعية داخل القسم === */
+        .sub-section-title {
+            grid-column: 1 / -1; /* يأخذ العرض بالكامل */
+            text-align: center;
+            margin: 20px 0 10px;
+            color: #fff;
+            background: #252525;
+            padding: 8px;
+            border-radius: 8px;
+            border-right: 5px solid var(--accent-color);
+            border-left: 5px solid var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* === عنصر المنيو === */
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .item-details { flex: 1; text-align: right; }
+        
+        .item-name-ar {
+            font-size: 1rem; font-weight: 700; color: #fff; display: block;
+        }
+        
+        .item-name-en {
+            font-size: 0.85rem; color: var(--accent-color); font-family: 'Montserrat', sans-serif; display: block;
+            margin-top: 2px;
+        }
+        
+        .item-desc {
+            font-size: 0.75rem; color: #888; display: block; margin-top: 3px;
+        }
+
+        .item-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+            background: var(--accent-color);
+            color: #000;
+            padding: 5px 10px;
+            border-radius: 8px;
+            margin-right: 15px;
+            min-width: 50px; text-align: center;
+        }
+
+        /* === الفوتر === */
+        footer {
+            text-align: center; padding: 30px; margin-top: 40px;
+            background: #000; color: #555; font-size: 0.9rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-bg"></div>
+        <div class="header-content">
+            <img src="logo.jpg" alt="ZAK Logo" class="brand-logo">
+            <div class="tagline">ENJOY THE VIBES</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="category-card">
+            <div class="cat-header">
+                <img src="header.jpg" alt="Coffee" class="cat-img">
+                <div class="cat-title"><h2>HOT COFFEE | القهوة الساخنة</h2></div>
+            </div>
+            
+            <div class="menu-grid">
+                
+                <div class="sub-section-title">Coffee Filter & Espresso</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">إسبريسو</span><span class="item-name-en">Espresso</span></div><div class="item-price">35</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ميكاتو سنجل</span><span class="item-name-en">Macchiato Single</span></div><div class="item-price">45</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ميكاتو دبل</span><span class="item-name-en">Macchiato Double</span></div><div class="item-price">55</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">V60</span><span class="item-name-en">V60</span></div><div class="item-price">90</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">سيفون</span><span class="item-name-en">Syphon</span></div><div class="item-price">85</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">إيرو بريس</span><span class="item-name-en">AeroPress</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">فرنش بريس</span><span class="item-name-en">French Press</span></div><div class="item-price">75</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">قهوة تركي</span><span class="item-name-en">Turkish Coffee</span><span class="item-desc">Single 40 | Double 50</span></div><div class="item-price">40</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">قهوة فليفر</span><span class="item-name-en">Flavored Coffee</span><span class="item-desc">Hazelnut, Nutella, Pistachio</span></div><div class="item-price">65</div></div>
+
+                <div class="sub-section-title">Milk Coffee</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">لاتيه</span><span class="item-name-en">Latte</span><span class="item-desc">Spanish, Salted Caramel, Pistachio</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كابتشينو</span><span class="item-name-en">Cappuccino</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">فلات وايت</span><span class="item-name-en">Flat White</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كورتادو</span><span class="item-name-en">Cortado</span></div><div class="item-price">55</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">افوكادو كوفي</span><span class="item-name-en">Avocado Coffee</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كومبانا</span><span class="item-name-en">Con Panna</span></div><div class="item-price">45</div></div>
+
+                <div class="sub-section-title">Tea & Warmers | مشروبات دافئة</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">شاي أحمر</span><span class="item-name-en">Black Tea</span></div><div class="item-price">25</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">شاي أخضر</span><span class="item-name-en">Green Tea</span></div><div class="item-price">30</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ماتشا تي</span><span class="item-name-en">Matcha Tea</span></div><div class="item-price">65</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">هوت شوكليت</span><span class="item-name-en">Hot Chocolate</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">سحلب</span><span class="item-name-en">Sahlab</span><span class="item-desc">Pistachio, Oreo, Red Velvet</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">حمص الشام</span><span class="item-name-en">Hummus</span><span class="item-desc">Lemon & Chili</span></div><div class="item-price">35</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">أبل سيدار</span><span class="item-name-en">Apple Cider</span></div><div class="item-price">55</div></div>
+
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="cat-header">
+                <img src="signature.jpg" alt="Cold Drinks" class="cat-img">
+                <div class="cat-title"><h2>COLD DRINKS | المشروبات الباردة</h2></div>
+            </div>
+            
+            <div class="menu-grid">
+                
+                <div class="sub-section-title">Iced Coffee & Frappe</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">آيس لاتيه</span><span class="item-name-en">Iced Latte</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">آيس كابتشينو</span><span class="item-name-en">Iced Cappuccino</span></div><div class="item-price">75</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">آيس موكا</span><span class="item-name-en">Iced Mocha</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كلاسيك آيس لاتيه</span><span class="item-name-en">Classic Iced Latte</span></div><div class="item-price">70</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">آيس أمريكانو</span><span class="item-name-en">Iced Americano</span><span class="item-desc">Orange 80 | Pomegranate 85</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">زاك آيس فرابيه</span><span class="item-name-en">Zak Ice Frappe</span></div><div class="item-price">90</div></div>
+
+                <div class="sub-section-title">Fresh Juices & Detox</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">مانجو</span><span class="item-name-en">Mango</span></div><div class="item-price">75</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">فراولة</span><span class="item-name-en">Strawberry</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">أفوكادو</span><span class="item-name-en">Avocado</span></div><div class="item-price">90</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كيوي</span><span class="item-name-en">Kiwi</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">رمان</span><span class="item-name-en">Pomegranate</span></div><div class="item-price">65</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ليمون نعناع</span><span class="item-name-en">Lemon Mint</span></div><div class="item-price">55</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">موز حليب</span><span class="item-name-en">Banana Milk</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ديتوكس برتقال</span><span class="item-name-en">Detox Orange</span><span class="item-desc">Carrot, Honey</span></div><div class="item-price">70</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ديتوكس خيار</span><span class="item-name-en">Detox Cucumber</span><span class="item-desc">Beetroot, Orange</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ديتوكس رمان</span><span class="item-name-en">Detox Pomegranate</span><span class="item-desc">Avocado, Honey, Arugula</span></div><div class="item-price">85</div></div>
+
+                <div class="sub-section-title">Mocktails & Sodas</div>
+
+                <div class="item"><div class="item-details"><span class="item-name-ar">موهيتو</span><span class="item-name-en">Mojito</span><span class="item-desc">Lemon, Mint, Soda, Orange</span></div><div class="item-price">65</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">صن شاين</span><span class="item-name-en">Sunshine</span><span class="item-desc">Pomegranate, Lemon, Mint</span></div><div class="item-price">70</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">بلو باسيفيك</span><span class="item-name-en">Blue Pacific</span></div><div class="item-price">85</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">هامرهيد</span><span class="item-name-en">Hammer Head</span><span class="item-desc">Red Bull, Coffee, Passion</span></div><div class="item-price">95</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">داك دولسي</span><span class="item-name-en">Dak Dulce</span></div><div class="item-price">80</div></div>
+
+                <div class="sub-section-title">Smoothie Mix (80 LE)</div>
+                <div style="grid-column: 1/-1; text-align:center; color:#888; font-size:0.9rem;">
+                    Strawberry | Watermelon | Mixed Berry | Passion Mint <br> Blueberry | Lemon | Mango | Peach
+                </div>
+
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="cat-header">
+                <img src="bakery.jpg" alt="Food" class="cat-img">
+                <div class="cat-title"><h2>BAKERY & DESSERTS | المأكولات</h2></div>
+            </div>
+            
+            <div class="menu-grid">
+                
+                <div class="item"><div class="item-details"><span class="item-name-ar">كرواسون سادة</span><span class="item-name-en">Plain Croissant</span></div><div class="item-price">60</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">كرواسون ساندوتش</span><span class="item-name-en">Sandwich Croissant</span><span class="item-desc">Mix / Cheese</span></div><div class="item-price">90</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">باتيه</span><span class="item-name-en">Patties</span></div><div class="item-price">55</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">تشيز كيك</span><span class="item-name-en">Cheesecake</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">هاني كيك</span><span class="item-name-en">Honey Cake</span></div><div class="item-price">85</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">مولتن كيك</span><span class="item-name-en">Molten Cake</span></div><div class="item-price">80</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">طواجن زاك</span><span class="item-name-en">Zak Pots</span><span class="item-desc">Nutella, Lotus, Pistachio</span></div><div class="item-price">85</div></div>
+
+            </div>
+        </div>
+
+        <div class="category-card">
+            <div class="cat-header">
+                <img src="can.jpg" alt="Soft Drinks" class="cat-img">
+                <div class="cat-title"><h2>SOFT DRINKS | مشروبات غازية</h2></div>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="item"><div class="item-details"><span class="item-name-ar">بيبسي</span><span class="item-name-en">Pepsi</span></div><div class="item-price">30</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">ريد بول</span><span class="item-name-en">Red Bull</span></div><div class="item-price">70</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">صودا</span><span class="item-name-en">Soda</span></div><div class="item-price">45</div></div>
+                <div class="item"><div class="item-details"><span class="item-name-ar">مياه معدنية</span><span class="item-name-en">Mineral Water</span></div><div class="item-price">15</div></div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div style="font-family: 'Montserrat'; font-size: 1.5rem; color: #fff;">ZAK <span style="color:var(--accent-color)">COFFEE</span></div>
+        <div style="margin-top: 5px;">Created with ❤️ by Zoom Studio</div>
+    </footer>
+
+</body>
+</html>
